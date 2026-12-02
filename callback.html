@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>TikTok sign-in · E-Nigmaz Uploader</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>TikTok sign-in</h1><p id="msg" class="muted">Reading the response from TikTok…</p><code id="code" hidden></code><button id="copy" hidden type="button">Copy code</button>
+<script>
+const q=new URLSearchParams(location.search),c=q.get("code"),e=q.get("error"),m=document.getElementById("msg");
+if(c){m.textContent="Signed in. Copy this one-time code back into the tool (it expires in a few minutes):";const el=document.getElementById("code");el.textContent=c;el.hidden=false;const b=document.getElementById("copy");b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(c).then(()=>b.textContent="Copied",()=>b.textContent="Select the code and copy it");}
+else if(e){m.textContent="TikTok returned an error: "+e+" "+(q.get("error_description")||"");}
+else{m.textContent="No code in this address. Start the sign-in from the tool again.";}
+</script></main></body></html>
